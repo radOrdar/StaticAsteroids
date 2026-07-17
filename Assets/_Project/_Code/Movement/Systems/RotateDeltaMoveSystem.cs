@@ -1,0 +1,28 @@
+﻿using _Project._Code.Common;
+using _Project._Code.Input;
+using FFS.Libraries.StaticEcs;
+
+namespace _Project._Code.Movement.Systems
+{
+    public class RotateDeltaMoveSystem : ISystem
+    {
+        private TimeService _timeService;
+
+        public void Init()
+        {
+            _timeService = W.GetResource<TimeService>();
+        }
+
+        public void Update()
+        {
+            W.Query<EntityIs<InputEntity>>().One(out var inputEntity);
+            float rotateInputVal = inputEntity.Read<RotateInput>().Value;
+
+            W.Query<All<WorldRotation, RotationSpeed>>()
+                .For((rotateInputVal, _timeService.DeltaTime), static (ref (float val, float dt) data, ref WorldRotation rotation, in RotationSpeed speed) =>
+            {
+                rotation.Value += data.val * data.dt * speed.Value;
+            });
+        }
+    }
+}

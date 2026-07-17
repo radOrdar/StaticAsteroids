@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1673de5a82d4ee8957ceecbd6270e34, type: 3}
+  m_Name: Player
+  m_EditorClassIdentifier: Assembly-CSharp::_Project._Code.Hero.PlayerConfig
+  PlayerPrefab: {fileID: 4551442807199074932, guid: a5d2623efa85dd04fbf27e33a4797220, type: 3}
+  MoveSpeed: 2
+  RotationSpeed: 180
