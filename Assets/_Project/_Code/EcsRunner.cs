@@ -4,6 +4,8 @@ using _Project._Code.Hero.Factory;
 using _Project._Code.Input;
 using _Project._Code.Input.Systems;
 using _Project._Code.Movement.Systems;
+using _Project._Code.Shooting.Factory;
+using _Project._Code.Shooting.Systems;
 using _Project._Code.StaticData;
 using _Project._Code.View.Systems;
 using UnityEngine;
@@ -35,14 +37,20 @@ namespace _Project._Code
             GameSys.Add(new InitInputSystem());
             GameSys.Add(new EmitRotateInputSystem());
             GameSys.Add(new EmitMoveForwardInputSystem());
+            GameSys.Add(new EmitShootInputSystem());
             
             //Movement
             GameSys.Add(new RotateDeltaMoveSystem());
             GameSys.Add(new AlignMoveDirectionWithRotationSystem());
+            GameSys.Add(new ToggleIsMovableIfInputPlayerSystem());
             GameSys.Add(new DirectionalDeltaMoveSystem());
 
+            //UpdateTransform
             GameSys.Add(new UpdateTransformPositionSystem());
             GameSys.Add(new UpdateTransformRotationSystem());
+            
+            //Shooting
+            GameSys.Add(new SpawnBulletSystem());
             
             GameSys.Initialize();
 
@@ -57,13 +65,13 @@ namespace _Project._Code
 
         private void InitializeServices()
         {
-            W.SetResource(new TimeService());
             var staticDataService = new StaticDataService();
             staticDataService.Init();
             W.SetResource(staticDataService);
             
+            W.SetResource(new TimeService());
             W.SetResource(new PlayerFactory());
-            
+            W.SetResource(new BulletFactory());
         }
 
         private void Update()

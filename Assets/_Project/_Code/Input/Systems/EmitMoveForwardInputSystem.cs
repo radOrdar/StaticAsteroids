@@ -1,7 +1,8 @@
-﻿using _Project._Code.Input.Services;
+﻿using _Project._Code.Common;
+using _Project._Code.Input.Services;
 using FFS.Libraries.StaticEcs;
 
-namespace _Project._Code.Input
+namespace _Project._Code.Input.Systems
 {
     public class EmitMoveForwardInputSystem : ISystem
     {
@@ -14,10 +15,9 @@ namespace _Project._Code.Input
 
         public void Update()
         {
-            W.Query<EntityIs<InputEntity>>().Any(out var inputEntity);
+            W.Query<EntityIs<InputEntity>>().One(out var inputEntity);
 
-            ref var moveForwardInput = ref inputEntity.Mut<MoveForwardInput>();
-            moveForwardInput.Value = _inputService.IsFireEnginePressed() ? 1 : 0;
+            inputEntity.SetHas<IsMoveForwardInput>(_inputService.IsFireEnginePressed());
         }
     }
 }

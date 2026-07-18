@@ -11,7 +11,7 @@ namespace _Project._Code.View
 
         private void Awake()
         {
-            _entityView = GetComponent<EntityView>();
+            _entityView = GetComponentInParent<EntityView>();
         }
 
         public abstract void RegisterComponents();

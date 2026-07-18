@@ -1,6 +1,4 @@
-﻿using _Project._Code.Common;
-using _Project._Code.Input;
-using _Project._Code.Movement;
+﻿using _Project._Code.Input;
 using FFS.Libraries.StaticEcs;
 
 namespace _Project._Code
@@ -9,7 +7,7 @@ namespace _Project._Code
     public abstract class W : World<WT> { }
 
     public struct GameSystems : ISystemsType { }
-    public abstract class GameSys : W.Systems<GameSystems> { }
+    public abstract class GameSys : World<WT>.Systems<GameSystems> { }
     
 
     public struct InputEntity : IEntityType
@@ -18,7 +16,6 @@ namespace _Project._Code
 
         public void OnCreate<TWorld>(World<TWorld>.Entity entity) where TWorld : struct, IWorldType
         {
-            entity.Add<MoveForwardInput>();
             entity.Add<RotateInput>();
         }
     }

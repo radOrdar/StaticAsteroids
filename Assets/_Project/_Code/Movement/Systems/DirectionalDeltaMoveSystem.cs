@@ -1,5 +1,4 @@
 ﻿using _Project._Code.Common;
-using _Project._Code.Input;
 using FFS.Libraries.StaticEcs;
 
 namespace _Project._Code.Movement.Systems
@@ -15,12 +14,9 @@ namespace _Project._Code.Movement.Systems
 
         public void Update()
         {
-            W.Query<EntityIs<InputEntity>>().One(out var inputEntity);
-            float moveInputVal = inputEntity.Read<MoveForwardInput>().Value;
-
-            foreach (var entity in W.Query<All<MoveDirection, WorldPosition, MoveSpeed>>().Entities())
+            foreach (var entity in W.Query<All<MoveDirection, WorldPosition, MoveSpeed, IsDirectionalMovable>>().Entities())
             {
-                entity.Mut<WorldPosition>().Value += moveInputVal * _timeService.DeltaTime * entity.Read<MoveSpeed>().Value * entity.Read<MoveDirection>().Value;
+                entity.Mut<WorldPosition>().Value += _timeService.DeltaTime * entity.Read<MoveSpeed>().Value * entity.Read<MoveDirection>().Value;
             }
         }
     }

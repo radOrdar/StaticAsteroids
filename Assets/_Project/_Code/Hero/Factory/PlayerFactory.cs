@@ -11,14 +11,15 @@ namespace _Project._Code.Hero.Factory
         public World<WT>.Entity CreatePlayer(Vector3 at)
         {
             PlayerConfig playerConfig = W.GetResource<StaticDataService>().GetPlayerConfig();
-            var playerEntity = W.NewEntity<PlayerEntity>();
-            playerEntity.Set(new WorldPosition {Value = at});
-            playerEntity.Add<WorldRotation>();
-            playerEntity.Add<MoveDirection>();
-            playerEntity.Set(new MoveSpeed {Value = playerConfig.MoveSpeed});
-            playerEntity.Set(new RotationSpeed {Value = playerConfig.RotationSpeed});
-            playerEntity.Set(new ViewPrefab { Value = playerConfig.PlayerPrefab });
-
+            var playerEntity = W.NewEntity<PlayerEntity>().Set(
+                new WorldRotation(),
+                new MoveDirection(),
+                new WorldPosition { Value = at },
+                new MoveSpeed { Value = playerConfig.MoveSpeed },
+                new RotationSpeed { Value = playerConfig.RotationSpeed },
+                new ViewPrefab { Value = playerConfig.PlayerPrefab }
+            );
+            
             return playerEntity;
         }
     }
