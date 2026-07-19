@@ -1,8 +1,12 @@
-﻿using _Project._Code.Common;
+﻿using _Project._Code.Asteroids.Factory;
+using _Project._Code.Asteroids.Systems;
+using _Project._Code.Common;
+using _Project._Code.Drag.System;
 using _Project._Code.Hero;
 using _Project._Code.Hero.Factory;
 using _Project._Code.Input;
 using _Project._Code.Input.Systems;
+using _Project._Code.Level.Systems;
 using _Project._Code.Movement.Systems;
 using _Project._Code.Shooting.Factory;
 using _Project._Code.Shooting.Systems;
@@ -32,7 +36,11 @@ namespace _Project._Code
 
             GameSys.Add(new InitPlayerSystem());
 
+            GameSys.Add(new SpawnAsteroidSystem());
+            GameSys.Add(new SpawnBulletSystem());
+            
             GameSys.Add(new BindViewPrefabSystem());
+            
             //Input
             GameSys.Add(new InitInputSystem());
             GameSys.Add(new EmitRotateInputSystem());
@@ -41,26 +49,20 @@ namespace _Project._Code
             
             //Movement
             GameSys.Add(new RotateDeltaMoveSystem());
-            GameSys.Add(new AlignMoveDirectionWithRotationSystem());
-            GameSys.Add(new ToggleIsMovableIfInputPlayerSystem());
+            GameSys.Add(new AccelerateOnInputPlayerSystem());
             GameSys.Add(new DirectionalDeltaMoveSystem());
 
+            //Drag
+            GameSys.Add(new ApplyDragSystem());
+
+            //Level
+            GameSys.Add(new EnsureLevelBoundsSystem());
+            
             //UpdateTransform
             GameSys.Add(new UpdateTransformPositionSystem());
             GameSys.Add(new UpdateTransformRotationSystem());
             
-            //Shooting
-            GameSys.Add(new SpawnBulletSystem());
-            
             GameSys.Initialize();
-
-            // Создание сущности с компонентами
-            /*var entity = W.NewEntity<Default>().Set(
-                new Position { Value = Vector3.Zero },
-                new Direction { Value = Vector3.UnitX },
-                new Velocity { Value = 1f }
-            );*/
-            
         }
 
         private void InitializeServices()
@@ -72,6 +74,7 @@ namespace _Project._Code
             W.SetResource(new TimeService());
             W.SetResource(new PlayerFactory());
             W.SetResource(new BulletFactory());
+            W.SetResource(new AsteroidFactory());
         }
 
         private void Update()

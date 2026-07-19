@@ -16,7 +16,7 @@ namespace _Project._Code.Input.Systems
         public void Update()
         {
             W.Query<EntityIs<InputEntity>>().One(out var inputEntity);
-            inputEntity.SetHas<IsShootInput>(_inputService.IsShootPressed());
+            inputEntity.SetHas<IsShootInput>(_inputService.IsShootWasPressedThisFrame());
         }
     }
 }

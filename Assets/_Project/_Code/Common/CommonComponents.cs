@@ -5,9 +5,7 @@ using UnityEngine;
 namespace _Project._Code.Common
 {
    public struct WorldPosition : IComponent { public Vector3 Value; }
-
-   public struct WorldRotation : IComponent { public float Value; }
-   
+   public struct WorldRotationAngle : IComponent { public float Value; }
    public struct ViewPrefab : IComponent { public EntityView Value; }
    public struct ViewInstance : IComponent { public EntityView Value; }
    public struct TransformComponent : IComponent { public Transform Value; }

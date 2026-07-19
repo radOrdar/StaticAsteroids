@@ -13,7 +13,7 @@ namespace _Project._Code.View
             EntityGID = entity.GID;
             entity.Set(new ViewInstance { Value = this });
 
-            foreach (var componentRegistrar in GetComponentsInChildren<EntityComponentRegistrar>())
+            foreach (var componentRegistrar in GetComponentsInChildren<BaseEntityComponentRegistrar>())
             {
                 componentRegistrar.RegisterComponents();
             }

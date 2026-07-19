@@ -21,6 +21,6 @@ namespace _Project._Code.Input.Services
         public bool IsRotateRightPressed() => _rotateRightAction.IsPressed();
         public bool IsRotateLeftPressed() => _rotateLeftAction.IsPressed();
         public bool IsFireEnginePressed() => _fireEngineAction.IsPressed();
-        public bool IsShootPressed() => _shootAction.WasPressedThisFrame();
+        public bool IsShootWasPressedThisFrame() => _shootAction.WasPressedThisFrame();
     }
 }

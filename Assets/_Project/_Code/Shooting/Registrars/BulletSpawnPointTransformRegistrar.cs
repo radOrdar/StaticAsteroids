@@ -2,7 +2,7 @@
 
 namespace _Project._Code.Shooting.Registrars
 {
-    public class BulletSpawnPointTransformRegistrar : EntityComponentRegistrar
+    public class BulletSpawnPointTransformRegistrar : BaseEntityComponentRegistrar
     {
         public override void RegisterComponents()
         {

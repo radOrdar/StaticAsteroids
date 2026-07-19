@@ -18,10 +18,10 @@ namespace _Project._Code.Movement.Systems
             W.Query<EntityIs<InputEntity>>().One(out var inputEntity);
             float rotateInputVal = inputEntity.Read<RotateInput>().Value;
 
-            W.Query<All<WorldRotation, RotationSpeed>>()
-                .For((rotateInputVal, _timeService.DeltaTime), static (ref (float val, float dt) data, ref WorldRotation rotation, in RotationSpeed speed) =>
+            W.Query<All<WorldRotationAngle>>()
+                .For((rotateInputVal, _timeService.DeltaTime), static (ref (float val, float dt) data, ref WorldRotationAngle rotationAngle, in RotationSpeed speed) =>
             {
-                rotation.Value += data.val * data.dt * speed.Value;
+                rotationAngle.Value += data.val * data.dt * speed.Value;
             });
         }
     }

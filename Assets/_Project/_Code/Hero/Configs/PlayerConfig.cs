@@ -7,7 +7,8 @@ namespace _Project._Code.Hero
     public class PlayerConfig : ScriptableObject
     {
         public EntityView PlayerPrefab;
-        public float MoveSpeed;
+        public float MaxSpeed = 3f;
+        public float Acceleration = 1f;
         public float RotationSpeed;
     }
 }

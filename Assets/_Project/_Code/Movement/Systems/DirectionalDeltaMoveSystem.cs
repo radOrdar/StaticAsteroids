@@ -14,7 +14,7 @@ namespace _Project._Code.Movement.Systems
 
         public void Update()
         {
-            foreach (var entity in W.Query<All<MoveDirection, WorldPosition, MoveSpeed, IsDirectionalMovable>>().Entities())
+            foreach (var entity in W.Query<All<IsDirectionMovable>>().Entities())
             {
                 entity.Mut<WorldPosition>().Value += _timeService.DeltaTime * entity.Read<MoveSpeed>().Value * entity.Read<MoveDirection>().Value;
             }

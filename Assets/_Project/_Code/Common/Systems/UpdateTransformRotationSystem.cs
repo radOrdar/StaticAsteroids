@@ -8,9 +8,9 @@ namespace _Project._Code
     {
         public void Update()
         {
-            foreach (var entity in W.Query<All<WorldRotation, TransformComponent>>().Entities())
+            foreach (var entity in W.Query<All<WorldRotationAngle, TransformComponent>>().Entities())
             {
-                entity.Read<TransformComponent>().Value.rotation = Quaternion.Euler(0, 0, entity.Read<WorldRotation>().Value);
+                entity.Read<TransformComponent>().Value.rotation = Quaternion.Euler(0, 0, entity.Read<WorldRotationAngle>().Value);
             }
         }
     }

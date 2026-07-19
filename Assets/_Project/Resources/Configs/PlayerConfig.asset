@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1673de5a82d4ee8957ceecbd6270e34, type: 3}
-  m_Name: Player
+  m_Name: PlayerConfig
   m_EditorClassIdentifier: Assembly-CSharp::_Project._Code.Hero.PlayerConfig
   PlayerPrefab: {fileID: 4551442807199074932, guid: a5d2623efa85dd04fbf27e33a4797220, type: 3}
-  MoveSpeed: 2
-  RotationSpeed: 180
+  MaxSpeed: 4
+  Acceleration: 4.5
+  RotationSpeed: 360

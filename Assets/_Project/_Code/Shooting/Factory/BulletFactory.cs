@@ -17,7 +17,7 @@ namespace _Project._Code.Shooting.Factory
                 new MoveSpeed { Value = bulletConfig.MoveSpeed },
                 new ViewPrefab { Value = bulletConfig.ViewPrefab }
             );
-            bulletEntity.Set<IsDirectionalMovable>();
+            bulletEntity.Set<IsDirectionMovable>();
         }
     }
 }
