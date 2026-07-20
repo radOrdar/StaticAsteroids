@@ -49,7 +49,8 @@ namespace _Project._Code
             
             //Movement
             GameSys.Add(new RotateDeltaMoveSystem());
-            GameSys.Add(new AccelerateOnInputPlayerSystem());
+            GameSys.Add(new SetAccelerateOnInputPlayerSystem());
+            GameSys.Add(new AccelerateMoveSystem());
             GameSys.Add(new DirectionalDeltaMoveSystem());
 
             //Drag

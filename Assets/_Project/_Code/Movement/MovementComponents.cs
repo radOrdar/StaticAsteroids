@@ -3,8 +3,8 @@ using UnityEngine;
 
 namespace _Project._Code.Movement
 {
-    public struct MoveSpeed : IComponent { public float Value; }
+    public struct MaxMoveSpeed : IComponent { public float Value; }
     public struct RotationSpeed : IComponent { public float Value; }
-    public struct MoveDirection : IComponent { public Vector3 Value; }
-    public struct IsDirectionMovable : ITag { }
+    public struct Velocity : IComponent { public Vector3 Value; }
+    public struct Acceleration : IComponent {public Vector3 Value; }
 }

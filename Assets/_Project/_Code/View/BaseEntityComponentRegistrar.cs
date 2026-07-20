@@ -6,7 +6,7 @@ namespace _Project._Code.View
     public abstract class BaseEntityComponentRegistrar : MonoBehaviour
     {
         private EntityView _entityView;
-        protected World<WT>.Entity Entity => _entityView.EntityGID.Unpack<WT>();
+        protected W.Entity Entity => _entityView.EntityGID.Unpack<WT>();
 
         private void Awake()
         {

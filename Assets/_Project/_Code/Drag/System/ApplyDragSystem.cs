@@ -14,7 +14,8 @@ namespace _Project._Code.Drag.System
             DragConfig dragConfig = W.GetResource<StaticDataService>().GetDragConfig();
             foreach (var entity in W.Query<All<IsDraggable>>().Entities())
             {
-                entity.Mut<MoveSpeed>().Value -= dragConfig.DragValue * timeService.DeltaTime * entity.Read<MoveSpeed>().Value;
+                ref var velocity = ref entity.Mut<Velocity>().Value;
+                velocity -= dragConfig.DragValue * timeService.DeltaTime * velocity;
             }
         }
     }

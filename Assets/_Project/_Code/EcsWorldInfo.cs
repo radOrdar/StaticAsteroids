@@ -7,7 +7,7 @@ namespace _Project._Code
     public abstract class W : World<WT> { }
 
     public struct GameSystems : ISystemsType { }
-    public abstract class GameSys : World<WT>.Systems<GameSystems> { }
+    public abstract class GameSys : W.Systems<GameSystems> { }
     
 
     public struct InputEntity : IEntityType

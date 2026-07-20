@@ -10,19 +10,18 @@ namespace _Project._Code.Hero.Factory
 {
     public class PlayerFactory : IResource
     {
-        public World<WT>.Entity CreatePlayer(Vector3 at)
+        public W.Entity CreatePlayer(Vector3 at)
         {
             PlayerConfig playerConfig = W.GetResource<StaticDataService>().GetPlayerConfig();
             var playerEntity = W.NewEntity<PlayerEntity>().Set(
                 new WorldRotationAngle(),
-                new MoveDirection(),
-                new MoveSpeed(),
+                new Velocity(),
+                new MaxMoveSpeed { Value = playerConfig.MaxSpeed },
                 new WorldPosition { Value = at },
                 new RotationSpeed { Value = playerConfig.RotationSpeed },
                 new ViewPrefab { Value = playerConfig.PlayerPrefab }
             );
-            // playerEntity.Set<IsDirectionAlignWithRotation>();
-            playerEntity.Set<IsDirectionMovable>();
+            
             playerEntity.Set<IsBoundaryWrap>();
             playerEntity.Set<IsDraggable>();
             

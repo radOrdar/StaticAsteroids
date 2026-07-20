@@ -16,13 +16,11 @@ namespace _Project._Code.Asteroids.Factory
             var asteroidEntity = W.NewEntity<Default>().Set(
                 new WorldPosition { Value = at },
                 new WorldRotationAngle { Value = rotationAngle },
-                new MoveSpeed { Value = asteroidConfig.MoveSpeed },
                 new ViewPrefab { Value = asteroidConfig.ViewPrefab },
-                new MoveDirection {Value = Random.onUnitCircle}
+                new Velocity {Value = Random.onUnitCircle * asteroidConfig.MoveSpeed}
             );
 
             asteroidEntity.Set<IsAsteroid>();
-            asteroidEntity.Set<IsDirectionMovable>();
             asteroidEntity.Set<IsBoundaryWrap>();
         }
     }

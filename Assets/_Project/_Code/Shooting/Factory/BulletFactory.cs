@@ -8,16 +8,14 @@ namespace _Project._Code.Shooting.Factory
 {
     public class BulletFactory : IResource
     {
-        public void CreateBullet(Vector3 at, Vector3 direction)
+        public W.Entity CreateBullet(Vector3 at, Vector3 direction)
         {
             var bulletConfig = W.GetResource<StaticDataService>().GetBulletConfig();
-            var bulletEntity = W.NewEntity<Default>().Set(
+            return W.NewEntity<Default>().Set(
                 new WorldPosition { Value = at },
-                new MoveDirection { Value = direction },
-                new MoveSpeed { Value = bulletConfig.MoveSpeed },
+                new Velocity { Value = bulletConfig.MoveSpeed * direction },
                 new ViewPrefab { Value = bulletConfig.ViewPrefab }
             );
-            bulletEntity.Set<IsDirectionMovable>();
         }
     }
 }
