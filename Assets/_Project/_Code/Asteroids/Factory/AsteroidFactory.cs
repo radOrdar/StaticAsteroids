@@ -1,4 +1,5 @@
-﻿using _Project._Code.Common;
+﻿using _Project._Code.Asteroids.Configs;
+using _Project._Code.Common;
 using _Project._Code.Level;
 using _Project._Code.Movement;
 using _Project._Code.StaticData;
@@ -9,19 +10,25 @@ namespace _Project._Code.Asteroids.Factory
 {
     public class AsteroidFactory : IResource
     {
-        public void CreateAsteroid(Vector3 at, float rotationAngle)
+        public bool TryCreateAsteroid(Vector3 at, float rotationAngle, int level, out W.Entity asteroidEntity)
         {
-            var asteroidConfig = W.GetResource<StaticDataService>().GetAsteroidConfig();
+            if (!W.GetResource<StaticDataService>().TryGetAsteroidConfig(level, out AsteroidConfig asteroidConfig))
+            {
+                asteroidEntity = default;
+                return false;
+            }
             
-            var asteroidEntity = W.NewEntity<Default>().Set(
+            asteroidEntity = W.NewEntity<Default>().Set(
                 new WorldPosition { Value = at },
                 new WorldRotationAngle { Value = rotationAngle },
                 new ViewPrefab { Value = asteroidConfig.ViewPrefab },
-                new Velocity {Value = Random.onUnitCircle * asteroidConfig.MoveSpeed}
+                new Velocity { Value = Random.onUnitCircle * RandomUtils.Range(asteroidConfig.MoveSpeedRange.Min, asteroidConfig.MoveSpeedRange.Max) }
             );
 
-            asteroidEntity.Set<IsAsteroid>();
+            asteroidEntity.Set(new Asteroid { Level = level });
             asteroidEntity.Set<IsBoundaryWrap>();
+                
+            return true;
         }
     }
 }

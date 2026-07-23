@@ -39,7 +39,7 @@ namespace _Project._Code
 
             GameSys.Add(new InitPlayerSystem());
 
-            GameSys.Add(new SpawnAsteroidSystem());
+            GameSys.Add(new SpawnAsteroidOnStartSystem());
             GameSys.Add(new SpawnBulletSystem());
             
             GameSys.Add(new BindViewPrefabSystem());
@@ -68,6 +68,8 @@ namespace _Project._Code
             
             //Collision
             GameSys.Add(new DestructOnCollisionTriggerSystem());
+            
+            GameSys.Add(new BuddingAsteroidOnDestructedSystem());
             
             //Destroy
             GameSys.Add(new CleanupDestructedSystem());

@@ -2,5 +2,8 @@
 
 namespace _Project._Code.Asteroids
 {
-    public struct IsAsteroid : ITag { }
+    public struct Asteroid : IComponent
+    {
+        public int Level;
+    }
 }

@@ -10,7 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e55bb7c083c145b0bda8463e4ea29ff2, type: 3}
-  m_Name: AsteroidConfig
+  m_Name: AsteroidConfig1
   m_EditorClassIdentifier: Assembly-CSharp::_Project._Code.Asteroids.Configs.AsteroidConfig
-  MoveSpeed: 1
+  Level: 1
   ViewPrefab: {fileID: 7143972568209822980, guid: eb7fe0abb1db90347a3359fb4d059634, type: 3}
+  MoveSpeedRange:
+    Min: 0.8
+    Max: 1.2

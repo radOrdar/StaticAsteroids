@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace _Project._Code.Asteroids.Systems
 {
-    public class SpawnAsteroidSystem : ISystem
+    public class SpawnAsteroidOnStartSystem : ISystem
     {
         private AsteroidFactory _asteroidFactory;
         private LevelConfig _levelConfig;
@@ -22,7 +22,7 @@ namespace _Project._Code.Asteroids.Systems
                 float x = RandomUtils.FluctuatePlusMinusOne(Random.Range(-_levelConfig.xHalfSize, _levelConfig.xHalfSize) - 1);
                 float y = RandomUtils.FluctuatePlusMinusOne(Random.Range(-_levelConfig.yHalfSize, _levelConfig.yHalfSize) - 1);
                 Vector3 spawnPoint = new Vector3(x, y, 0);
-                _asteroidFactory.CreateAsteroid(spawnPoint, RandomUtils.Range(0f, 360f));
+                _asteroidFactory.TryCreateAsteroid(spawnPoint, RandomUtils.Range(0f, 360f), 1, out _);
             }
         }
     }
