@@ -10,4 +10,5 @@ namespace _Project._Code.Common
    public struct ViewInstance : IComponent { public EntityView Value; }
    public struct TransformComponent : IComponent { public Transform Value; }
    public struct AnimatorComponent : IComponent { public Animator Value; }
+   public struct IsDestructed : ITag { }
 }

@@ -1,4 +1,5 @@
 ﻿using _Project._Code.Common;
+using _Project._Code.StaticEcsProviders.Events.Physics2D;
 using FFS.Libraries.StaticEcs;
 using UnityEngine;
 
@@ -16,6 +17,11 @@ namespace _Project._Code.View
             foreach (var componentRegistrar in GetComponentsInChildren<BaseEntityComponentRegistrar>())
             {
                 componentRegistrar.RegisterComponents();
+            }
+
+            if (TryGetComponent(out WTTrigger2DEntityGID wtTrigger2DEntityGid))
+            {
+                wtTrigger2DEntityGid.SetEntityGID(EntityGID);
             }
         }
     }

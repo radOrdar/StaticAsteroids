@@ -1,5 +1,6 @@
 ﻿using _Project._Code.Asteroids.Factory;
 using _Project._Code.Asteroids.Systems;
+using _Project._Code.Collision.Systems;
 using _Project._Code.Common;
 using _Project._Code.Drag.System;
 using _Project._Code.Hero;
@@ -12,6 +13,7 @@ using _Project._Code.Shooting.Factory;
 using _Project._Code.Shooting.Systems;
 using _Project._Code.StaticData;
 using _Project._Code.View.Systems;
+using FFS.Libraries.StaticEcs.Unity;
 using UnityEngine;
 
 namespace _Project._Code
@@ -25,6 +27,7 @@ namespace _Project._Code
             W.Create();
             
             W.Types().RegisterAll();
+            UnityEventTypes.Register<WT>();
             
             InitializeServices();
             
@@ -62,6 +65,12 @@ namespace _Project._Code
             //UpdateTransform
             GameSys.Add(new UpdateTransformPositionSystem());
             GameSys.Add(new UpdateTransformRotationSystem());
+            
+            //Collision
+            GameSys.Add(new DestructOnCollisionTriggerSystem());
+            
+            //Destroy
+            GameSys.Add(new CleanupDestructedSystem());
             
             GameSys.Initialize();
         }

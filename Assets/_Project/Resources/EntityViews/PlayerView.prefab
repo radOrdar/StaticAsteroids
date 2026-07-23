@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 456179841192200345}
   - component: {fileID: 4421283619279191430}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BulletSpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58,7 +58,7 @@ GameObject:
   - component: {fileID: 546796234379503320}
   - component: {fileID: -160501616144869314}
   - component: {fileID: 3301743583683775851}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PlayerView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
