@@ -2,6 +2,7 @@
 using _Project._Code.Asteroids.Systems;
 using _Project._Code.Collision.Systems;
 using _Project._Code.Common;
+using _Project._Code.Common.Systems;
 using _Project._Code.Drag.System;
 using _Project._Code.Hero;
 using _Project._Code.Hero.Factory;
@@ -33,12 +34,12 @@ namespace _Project._Code
             
             W.Initialize();
             
-
-            // Создаем и настраиваем системы
             GameSys.Create();
 
+            
             GameSys.Add(new InitPlayerSystem());
 
+            //Spawn
             GameSys.Add(new SpawnAsteroidOnStartSystem());
             GameSys.Add(new SpawnBulletSystem());
             
@@ -66,11 +67,13 @@ namespace _Project._Code
             GameSys.Add(new UpdateTransformPositionSystem());
             GameSys.Add(new UpdateTransformRotationSystem());
             
-            //Collision
+            //MarkDestructed systems
             GameSys.Add(new DestructOnCollisionTriggerSystem());
+            GameSys.Add(new SelfDestructTimerSystem());
             
+            //Process Destructed
             GameSys.Add(new BuddingAsteroidOnDestructedSystem());
-            
+
             //Destroy
             GameSys.Add(new CleanupDestructedSystem());
             

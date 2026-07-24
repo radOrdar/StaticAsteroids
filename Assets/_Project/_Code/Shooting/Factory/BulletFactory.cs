@@ -14,7 +14,8 @@ namespace _Project._Code.Shooting.Factory
             return W.NewEntity<Default>().Set(
                 new WorldPosition { Value = at },
                 new Velocity { Value = bulletConfig.MoveSpeed * direction },
-                new ViewPrefab { Value = bulletConfig.ViewPrefab }
+                new ViewPrefab { Value = bulletConfig.ViewPrefab },
+                new SelfDestructTimer {Value = bulletConfig.LifeTime}
             );
         }
     }

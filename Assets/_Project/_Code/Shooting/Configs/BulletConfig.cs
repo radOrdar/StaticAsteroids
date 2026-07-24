@@ -8,5 +8,6 @@ namespace _Project._Code.Shooting.Configs
     {
         public EntityView ViewPrefab;
         public float MoveSpeed;
+        public float LifeTime;
     }
 }

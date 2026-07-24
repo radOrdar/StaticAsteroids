@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project._Code.Shooting.Configs.BulletConfig
   ViewPrefab: {fileID: 5417022619093520108, guid: 7fd3fa33f58b340488216bae49d32cee, type: 3}
   MoveSpeed: 7
+  LifeTime: 0.6
