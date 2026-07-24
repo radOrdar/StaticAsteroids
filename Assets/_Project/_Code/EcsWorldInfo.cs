@@ -1,4 +1,4 @@
-﻿using _Project._Code.Input;
+﻿using _Project._Code.Game.Input;
 using FFS.Libraries.StaticEcs;
 
 namespace _Project._Code
