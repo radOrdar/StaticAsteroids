@@ -69,7 +69,7 @@ namespace _Project._Code.Infrastructure
             GameSys.Add(new SelfDestructTimerSystem());
             
             //Process Destructed
-            GameSys.Add(new BuddingAsteroidOnDestructedSystem());
+            GameSys.Add(new ProcessAsteroidDestructedSystem());
 
             //Destroy
             GameSys.Add(new CleanupDestructedSystem());
@@ -87,6 +87,7 @@ namespace _Project._Code.Infrastructure
             W.SetResource(new PlayerFactory());
             W.SetResource(new BulletFactory());
             W.SetResource(new AsteroidFactory());
+            W.SetResource(new VFXFactory());
         }
 
         private void Update()
