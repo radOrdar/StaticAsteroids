@@ -16,7 +16,7 @@ namespace _Project._Code.Game.Input.Systems
         public void Update()
         {
             W.Query<EntityIs<InputEntity>>().One(out var inputEntity);
-            inputEntity.SetHas<IsShootInput>(_inputService.IsShootWasPressedThisFrame());
+            inputEntity.SetTag<IsShootInput>(_inputService.IsShootWasPressedThisFrame());
         }
     }
 }

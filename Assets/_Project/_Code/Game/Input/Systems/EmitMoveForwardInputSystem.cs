@@ -17,7 +17,7 @@ namespace _Project._Code.Game.Input.Systems
         {
             W.Query<EntityIs<InputEntity>>().One(out var inputEntity);
 
-            inputEntity.SetHas<IsMoveForwardInput>(_inputService.IsFireEnginePressed());
+            inputEntity.SetTag<IsMoveForwardInput>(_inputService.IsFireEnginePressed());
         }
     }
 }
